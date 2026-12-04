@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sebastian Zapata Alzate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+/* Layout: columna editorial asimétrica. Retrato y lema arriba; el paisaje de pérdida es el único gesto atrevido; el resto es sobrio. */
+:root{
+  --bg:#F1F3F0;
+  --panel:#E7EBE7;
+  --ink:#14242A;
+  --ink-2:#4A5B60;
+  --line:#CBD3CF;
+  --accent:#0B6B69;
+  --warm:#A64B07;
+  --blue:#2C5AA0;
+  --land-lo:#D3DBD6;
+  --land-hi:#F3F5F2;
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'Albert Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111C20; --panel:#18272C; --ink:#E6EEEA; --ink-2:#9FB2B3; --line:#2A3C41; --accent:#5FCBBE; --warm:#F2B25F; --blue:#8CB3F2; --land-lo:#0B1417; --land-hi:#21353B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111C20; --panel:#18272C; --ink:#E6EEEA; --ink-2:#9FB2B3; --line:#2A3C41; --accent:#5FCBBE; --warm:#F2B25F; --blue:#8CB3F2; --land-lo:#0B1417; --land-hi:#21353B;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-color:var(--ink-2);text-underline-offset:3px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.wrap{
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));
+}
+.inner{max-width:1120px;margin-inline:auto}
+
+/* barra superior */
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px;padding-block:8px 24px}
+.mark{font:italic 400 1.4rem/1.1 var(--font-display);letter-spacing:-.01em}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;font:400 .8125rem/1.2 var(--font-mono)}
+.nav a{text-decoration:none;padding-block:4px}
+.nav a:hover{text-decoration:underline}
+
+/* héroe: retrato + lema */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:12px 48px}
+@media (min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding-block:20px 64px}}
+.hero>*{min-width:0}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 76%;background:var(--panel);border:1px solid var(--line);border-radius:2px}
+@media (min-width:860px){.portrait img{aspect-ratio:4/5;object-position:50% 70%}}
+.portrait figcaption{margin-top:10px;font:400 .75rem/1.4 var(--font-mono);color:var(--ink-2)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:500 .75rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 22px}
+.eyebrow b{font-weight:500;color:var(--accent);padding:4px 9px;border:1px solid var(--accent);border-radius:99px;letter-spacing:.06em}
+h1{font:300 clamp(1.9rem,1.1rem + 2.5vw,3.1rem)/1.12 var(--font-display);letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{max-width:48ch;color:var(--ink-2);font-size:1.05rem;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px 26px;font:500 .875rem/1.2 var(--font-mono)}
+
+/* instrumento: paisaje de pérdida */
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 28px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:8px}
+@media (min-width:960px){.lab{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}}
+.lab>*{min-width:0}
+.stage{position:relative;aspect-ratio:3/2;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.stagecol{display:grid;gap:8px;align-content:start}
+.hint{margin:0;font:400 .75rem/1.4 var(--font-mono);color:var(--ink-2)}
+.panel{display:grid;gap:14px;align-content:start}
+.kicker{margin:0;font:500 .75rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2rem;gap:12px;align-items:center}
+.ctrl label{font:italic 400 1.35rem/1 var(--font-display)}
+.ctrl output{font:500 .875rem/1 var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink-2)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--accent)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 .8125rem/1 var(--font-mono);padding:9px 12px;background:transparent;color:var(--ink);border:1px solid var(--ink-2);border-radius:3px;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.read{display:flex;flex-wrap:wrap;gap:8px 32px}
+.read .n{display:block;font:400 2.2rem/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.read .n.hot{color:var(--accent)}
+.read .l{display:block;margin-top:6px;font:400 .75rem/1.3 var(--font-mono);color:var(--ink-2)}
+.bars{min-height:96px}
+.bars svg{display:block;max-width:100%}
+.bar{fill:var(--ink-2);opacity:.38;transition:opacity .15s}
+.bar.on{opacity:1}
+.bar.c0{fill:var(--accent)}
+.bar.c1{fill:var(--warm)}
+.bar.c2{fill:var(--blue)}
+.bar.c3{fill:var(--ink)}
+.bar-open{fill:var(--ink-2);opacity:.6}
+.mk{stroke:var(--ink);stroke-width:1}
+.gt{stroke:var(--line);stroke-width:1}
+.ax{fill:var(--ink-2);font:400 10px var(--font-mono)}
+.stat{margin:0;font:400 .8125rem/1.4 var(--font-mono);color:var(--ink)}
+.note{margin:0;font-size:.8125rem;line-height:1.5;color:var(--ink-2);max-width:62ch}
+
+/* secciones */
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 56px;padding-block:56px;border-top:1px solid var(--line)}
+@media (min-width:960px){.sec{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
+.sec>.head{min-width:0}
+h2{font:400 1.9rem/1.1 var(--font-display);letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.sub{margin:0;font:400 .75rem/1.4 var(--font-mono);color:var(--ink-2)}
+.body{min-width:0}
+.prose p{max-width:62ch;margin:0 0 1em}
+.now{margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.now div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media (min-width:640px){.now div{grid-template-columns:9rem minmax(0,1fr)}}
+.now dt{font:500 .75rem/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.now dd{margin:0;max-width:58ch}
+
+/* proyectos en curso */
+.proj{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.proj{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}}
+.pj{min-width:0;display:grid;gap:12px;align-content:start;padding:22px 0 30px;border-top:1px solid var(--line)}
+.st{display:flex;align-items:center;gap:8px;margin:0;font:500 .75rem/1 var(--font-mono);color:var(--accent)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.pj h3{font:400 1.55rem/1.2 var(--font-display);letter-spacing:-.005em;margin:0;text-wrap:balance}
+.pj p{margin:0;max-width:54ch;color:var(--ink-2)}
+.nx{font:400 .8125rem/1.5 var(--font-mono);color:var(--ink-2)}
+.nx b{font-weight:500;color:var(--ink)}
+.pj .focus{color:var(--ink)}
+.pj .focus b{font-weight:600;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.tags li{font:400 .75rem/1 var(--font-mono);padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+
+/* intereses de aprendizaje */
+.learn{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.learn{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}}
+.lc{min-width:0;padding:20px 0 28px;border-top:1px solid var(--line);transition:border-color .2s}
+.lc:hover{border-top-color:var(--accent)}
+.lc .ab{margin:0 0 10px;font:500 .75rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lc h3{font:400 1.4rem/1.2 var(--font-display);margin:0 0 10px;text-wrap:balance}
+.lc p{margin:0 0 12px;max-width:44ch;color:var(--ink-2)}
+.lc .nx{margin:0}
+
+/* investigación y eventos */
+.paper{display:grid;gap:12px;max-width:62ch}
+.paper h3{font:400 1.5rem/1.25 var(--font-display);margin:0}
+.paper p{margin:0;color:var(--ink-2)}
+.rows{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:18px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.r-title{flex:1 1 15rem;font:400 1.3rem/1.25 var(--font-display);transition:color .15s}
+summary:hover .r-title{color:var(--accent)}
+.r-state{order:2;font:500 .75rem/1 var(--font-mono);color:var(--ink-2)}
+.r-plus{order:3;position:relative;width:12px;height:12px;flex:none;align-self:center}
+.r-plus::before,.r-plus::after{content:"";position:absolute;background:var(--ink-2);transition:transform .25s}
+.r-plus::before{left:0;right:0;top:5.5px;height:1px}
+.r-plus::after{top:0;bottom:0;left:5.5px;width:1px}
+details[open] .r-plus::after{transform:scaleY(0)}
+.r-body{padding:0 0 22px;max-width:60ch;color:var(--ink-2)}
+.r-body p{margin:0}
+.r-body .tags{margin-top:14px}
+
+/* intereses adicionales */
+.also{display:flex;flex-wrap:wrap;gap:4px 56px;margin:0;padding:0;list-style:none}
+.also li{font:italic 300 clamp(2.2rem,1.3rem + 3.4vw,3.6rem)/1.1 var(--font-display);letter-spacing:-.02em;transition:color .2s}
+.also li:hover{color:var(--accent)}
+
+/* código */
+.biglink{display:inline-block;font:300 clamp(1.5rem,1rem + 2.2vw,2.4rem)/1.2 var(--font-display);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--ink-2);padding-bottom:4px;overflow-wrap:anywhere}
+.biglink:hover{border-bottom-color:var(--accent)}
+
+footer{padding-top:28px;border-top:1px solid var(--line);font:400 .75rem/1.6 var(--font-mono);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <div class="inner">
+
+    <header class="top">
+      <span class="mark">Sebastian Zapata Alzate</span>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#sobre">sobre mí</a>
+        <a href="#proyectos">proyectos</a>
+        <a href="#aprendizaje">aprendizaje</a>
+        <a href="#investigacion">investigación</a>
+        <a href="#eventos">eventos</a>
+        <a href="#codigo">código</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="titulo">
+      <figure class="portrait">
+        <img src="foto.jpg" width="960" height="1440" alt="Sebastian frente a la Pirámide del Adivino, en Uxmal, Yucatán">
+        <figcaption>Uxmal, Yucatán · 2026</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow"><span>Sebastian Zapata Alzate</span><b>Graduado · diciembre de 2026</b></p>
+        <h1 id="titulo">Matemático interesado en la intersección entre <em>geometría y topología</em> aplicada a modelos de inteligencia artificial.</h1>
+        <p class="lead">Soy matemático de la Universidad de Antioquia. Hoy trabajo en dos proyectos de inteligencia artificial y estudio análisis topológico de datos, aprendizaje profundo topológico y formalización en Lean.</p>
+        <div class="cta">
+          <a href="#proyectos">ver proyectos</a>
+          <a class="gh-link" href="https://github.com/xCygnus" target="_blank" rel="noopener">github ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab" aria-label="Animación interactiva: paisaje de pérdida">
+      <div class="stagecol">
+        <div class="stage" id="stage">
+          <canvas id="cv" role="img" aria-label="Paisaje de pérdida de un modelo con varios valles. El nivel del agua sube, los valles se llenan y se funden, y varias bolas bajan por descenso de gradiente hasta un valle."></canvas>
+        </div>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div class="panel">
+        <p class="kicker">Paisaje de pérdida · homología persistente H₀</p>
+        <div class="ctrl">
+          <label for="lvl">nivel</label>
+          <input id="lvl" type="range" min="0" max="1" step="0.005" value="0.5">
+          <output id="lvlv" for="lvl">0.50</output>
+        </div>
+        <div class="btns">
+          <button class="btn" id="play" type="button">❚❚ pausar</button>
+          <button class="btn" id="drop" type="button">soltar 5 bolas</button>
+          <button class="btn" id="clear" type="button">limpiar</button>
+        </div>
+        <div class="read">
+          <div><span class="n" id="n0">–</span><span class="l">β₀ · lagos</span></div>
+          <div><span class="n hot" id="n1">–</span><span class="l">que persisten</span></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="stat" id="stat"></p>
+        <p class="note">Cada valle es un mínimo local de la pérdida de un modelo. Al subir el agua los valles se llenan y se funden. El código de barras anota cuándo nace y cuándo muere cada valle: las barras largas son valles profundos y las cortas, ruido. Las bolas bajan por descenso de gradiente con momentum y cada una termina en el valle que le tocó. <span id="nz"></span></p>
+      </div>
+    </section>
+
+    <section class="sec" id="sobre" aria-labelledby="h-sobre">
+      <div class="head">
+        <h2 id="h-sobre">Sobre mí</h2>
+        <p class="sub">biografía</p>
+      </div>
+      <div class="body prose">
+        <p>Soy matemático de la Universidad de Antioquia en Medellín, Colombia. Tengo 25 años y a lo largo de mi carrera mi curiosidad y formación se han inclinado por el uso de diferentes herramientas matemáticas para el análisis y optimización de modelos de inteligencia artificial.</p>
+        <dl class="now">
+          <div><dt>Nombre</dt><dd>Sebastian Zapata Alzate</dd></div>
+          <div><dt>Título</dt><dd>Matemático, Universidad de Antioquia · diciembre de 2026.</dd></div>
+          <div><dt>Enfoque</dt><dd>Geometría y topología aplicadas a modelos de inteligencia artificial.</dd></div>
+          <div><dt>Herramientas</dt><dd>Python, LaTeX y Lean 4.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="proyectos" aria-labelledby="h-proy">
+      <div class="head">
+        <h2 id="h-proy">Proyectos en curso</h2>
+        <p class="sub">dos frentes abiertos</p>
+      </div>
+      <div class="body">
+        <div class="proj">
+          <article class="pj">
+            <p class="st">en curso</p>
+            <h3>Precio de un plato de comida a partir de una foto</h3>
+            <p>¿Cómo estimar el precio de un plato de comida a partir de una foto, teniendo en cuenta su peso? Trabajo con un dataset propio de fotos cenitales de platos sobre una báscula y ya entrené un modelo de segmentación semántica con SegFormer. Hoy el trabajo está en mejorar la predicción del tipo de alimento.</p>
+            <p class="focus"><b>La idea del proyecto es aplicar herramientas topológicas</b> a este problema: homología persistente y características topológicas de los mapas de segmentación, pérdidas topológicas y redes neuronales topológicas sobre los complejos que forman las regiones del plato.</p>
+            <ul class="tags"><li>segmentación semántica</li><li>SegFormer</li><li>homología persistente</li><li>aprendizaje profundo topológico</li></ul>
+          </article>
+          <article class="pj">
+            <p class="st">en curso</p>
+            <h3>Picos del precio de bolsa de la energía en Colombia</h3>
+            <p>Pronóstico y alertas de picos del precio de bolsa de la energía, con series de tiempo del mercado eléctrico colombiano y datos públicos de XM.</p>
+            <ul class="tags"><li>series de tiempo</li><li>datos de XM</li><li>aprendizaje automático</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="aprendizaje" aria-labelledby="h-apr">
+      <div class="head">
+        <h2 id="h-apr">Intereses de aprendizaje</h2>
+        <p class="sub">lo que estudio ahora</p>
+      </div>
+      <div class="body">
+        <div class="learn">
+          <article class="lc">
+            <p class="ab">TDA</p>
+            <h3>Análisis topológico de datos</h3>
+            <p>Homología persistente y su teoría: medir la forma de los datos a todas las escalas a la vez, como lo hace el código de barras de la animación.</p>
+            <p class="nx"><b>Lecturas:</b> Edelsbrunner y Oudot.</p>
+          </article>
+          <article class="lc">
+            <p class="ab">TDL</p>
+            <h3>Aprendizaje profundo topológico</h3>
+            <p>Redes neuronales que operan sobre complejos simpliciales y celulares en lugar de solo grafos, y modelos que usan la topología de los datos. Parto de redes neuronales implementadas desde cero.</p>
+            <p class="nx"><b>Práctica:</b> redes neuronales en PyTorch.</p>
+          </article>
+          <article class="lc">
+            <p class="ab">Lean 4</p>
+            <h3>Formalización en Lean</h3>
+            <p>Pruebas verificadas por el computador. Empiezo por lo básico y quiero llegar a formalizar estructuras de la topología de datos, como los módulos de persistencia.</p>
+            <p class="nx"><b>Meta:</b> módulos de persistencia en Lean 4.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="investigacion" aria-labelledby="h-inv">
+      <div class="head">
+        <h2 id="h-inv">Investigación</h2>
+        <p class="sub">trabajo de grado</p>
+      </div>
+      <div class="body">
+        <article class="paper">
+          <h3>Categorías de Kleisli y aplicaciones</h3>
+          <p>Estudio de las categorías de Kleisli de una mónada y de cómo organizan efectos y composición. Conecta los lentes simétricos y las adjunciones con el marco de la retropropagación como funtor, con diagramas de cuerdas implementados en Python con DisCoPy.</p>
+          <ul class="tags"><li>mónadas</li><li>adjunciones</li><li>lentes simétricos</li><li>DisCoPy</li><li>Python</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="eventos" aria-labelledby="h-eve">
+      <div class="head">
+        <h2 id="h-eve">Eventos de interés</h2>
+        <p class="sub">pasantía y congresos</p>
+      </div>
+      <div class="body">
+        <div class="rows">
+          <details open>
+            <summary><span class="r-title">Pasantía de investigación en el CIMAT</span><span class="r-state">jun–jul 2026</span><span class="r-plus" aria-hidden="true"></span></summary>
+            <div class="r-body">
+              <p>Estancia de investigación en Mérida, México, del 8 de junio al 24 de julio de 2026. Trabajé con ciencia de datos sobre imágenes de resonancia por difusión y comparé algoritmos de tractografía con métricas cuantitativas. Mi informe evalúa software de tractografía en un estudio de reproducibilidad.</p>
+              <ul class="tags"><li>tractografía</li><li>resonancia por difusión</li><li>ciencia de datos</li></ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="r-title">ICMAM Latin America, conferencia satélite</span><span class="r-state">sep 2023</span><span class="r-plus" aria-hidden="true"></span></summary>
+            <div class="r-body">
+              <p>Participé en la conferencia satélite sobre álgebra, combinatoria y teoría de números del congreso ICMAM (Congress of the International Community of Mathematicians from Latin America), del 27 al 29 de septiembre de 2023.</p>
+              <ul class="tags"><li>álgebra</li><li>combinatoria</li><li>teoría de números</li></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="adicionales" aria-labelledby="h-add">
+      <div class="head">
+        <h2 id="h-add">Intereses adicionales</h2>
+        <p class="sub">fuera del pizarrón</p>
+      </div>
+      <div class="body">
+        <ul class="also">
+          <li>Techno</li>
+          <li>Rap</li>
+          <li>Cine</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="codigo" aria-labelledby="h-cod">
+      <div class="head">
+        <h2 id="h-cod">Código</h2>
+        <p class="sub">GitHub</p>
+      </div>
+      <div class="body">
+        <a class="biglink gh-link" id="biglink" href="https://github.com/xCygnus" target="_blank" rel="noopener">github.com/<span id="ghuser">xCygnus</span> ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Medellín, Colombia</span>
+      <span>© 2026 Sebastian Zapata Alzate</span>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var USUARIO_GITHUB = 'xCygnus';
+
+// ==PURE-START==
+var W_WORLD = 1.5, H_WORLD = 1.0, GW = 420, GH = 280, TAU = 0.06;
+var MU = 0.93, ETA = 0.0001;
+var WELLS = [[0.34, 0.60, 0.82, 0.16], [0.98, 0.30, 0.64, 0.13], [1.26, 0.80, 0.55, 0.12], [0.68, 0.82, 0.46, 0.10], [0.62, 0.16, 0.38, 0.09]];
+var DX = [-1, 0, 1, -1, 1, -1, 0, 1], DY = [-1, -1, -1, 0, 0, 1, 1, 1];
+
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+// Paisaje de pérdida: cuenca suave, cinco valles y un rizado pequeño que crea mínimos poco profundos.
+function Lfun(x, y){
+  var u = (x - 0.75) / 0.75, v = (y - 0.5) / 0.5;
+  var h = 0.92 + 0.12 * (u * u + v * v);
+  for (var k = 0; k < WELLS.length; k++){
+    var w = WELLS[k], dx = x - w[0], dy = y - w[1];
+    h -= w[2] * Math.exp(-(dx * dx + dy * dy) / (2 * w[3] * w[3]));
+  }
+  return h + 0.042 * Math.sin(23 * x + 1.3) * Math.sin(19 * y + 0.4) + 0.022 * Math.sin(41 * x + 13 * y + 2.1);
+}
+
+// Homología persistente H0 de los subniveles {L <= c} sobre una malla (regla del mayor: muere el valle más joven).
+function buildLandscape(){
+  var N = GW * GH, L = new Float32Array(N), i, j, k, d;
+  var sx = W_WORLD / GW, sy = H_WORLD / GH;
+  for (j = 0; j < GH; j++) for (i = 0; i < GW; i++) L[j * GW + i] = Lfun((i + 0.5) * sx, (j + 0.5) * sy);
+  var Lmin = Infinity, Lmax = -Infinity;
+  for (k = 0; k < N; k++){ if (L[k] < Lmin) Lmin = L[k]; if (L[k] > Lmax) Lmax = L[k]; }
+
+  var g = new Float32Array(N);
+  for (j = 0; j < GH; j++) for (i = 0; i < GW; i++){
+    var i0 = Math.max(0, i - 1), i1 = Math.min(GW - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(GH - 1, j + 1);
+    var gx = (L[j * GW + i1] - L[j * GW + i0]) / (i1 - i0), gy = (L[j1 * GW + i] - L[j0 * GW + i]) / (j1 - j0);
+    g[j * GW + i] = Math.max(1e-4, Math.hypot(gx, gy));
+  }
+
+  var order = new Uint32Array(N); for (k = 0; k < N; k++) order[k] = k;
+  order.sort(function(a, b){ return L[a] - L[b] || a - b; });
+  var rank = new Uint32Array(N); for (k = 0; k < N; k++) rank[order[k]] = k;
+
+  var parent = new Int32Array(N), rep = new Int32Array(N).fill(-1), label = new Int32Array(N).fill(-1);
+  var birth = [], death = [], parentB = [], minCell = [];
+  function find(x){ while (parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+
+  for (k = 0; k < N; k++){
+    var c = order[k], ci = c % GW, cj = (c - ci) / GW, best = -1, bestRank = 0, ni, nj, nn;
+    parent[c] = c;
+    for (d = 0; d < 8; d++){
+      ni = ci + DX[d]; nj = cj + DY[d];
+      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue;
+      nn = nj * GW + ni;
+      if (rank[nn] < k && (best < 0 || rank[nn] < bestRank)){ best = nn; bestRank = rank[nn]; }
+    }
+    if (best < 0){
+      var b = birth.length;
+      birth.push(L[c]); death.push(Infinity); parentB.push(-1); minCell.push(c);
+      rep[c] = b; label[c] = b;
+      continue;
+    }
+    label[c] = label[best];
+    for (d = 0; d < 8; d++){
+      ni = ci + DX[d]; nj = cj + DY[d];
+      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue;
+      nn = nj * GW + ni;
+      if (rank[nn] >= k) continue;
+      var ri = find(c), rj = find(nn);
+      if (ri === rj) continue;
+      if (rep[ri] < 0){ parent[ri] = rj; }
+      else {
+        var a = rep[ri], bb = rep[rj], el, de;
+        if (birth[a] < birth[bb] || (birth[a] === birth[bb] && a < bb)){ el = a; de = bb; } else { el = bb; de = a; }
+        death[de] = L[c]; parentB[de] = el;
+        parent[ri] = rj; rep[rj] = el;
+      }
+    }
+  }
+
+  var bars = [];
+  for (var q = 0; q < birth.length; q++){
+    var dd = death[q];
+    bars.push({ id: q, birth: birth[q], death: dd, pers: (isFinite(dd) ? dd : Lmax) - birth[q] });
+  }
+  return { L: L, g: g, label: label, birth: birth, death: death, parentB: parentB, minCell: minCell, Lmin: Lmin, Lmax: Lmax, bars: bars, nb: birth.length };
+}
+
+// Clase de color por valle: 0..3 los cuatro más persistentes, 4 el resto de los que superan TAU, 5 ruido.
+function classify(ls){
+  var sig = ls.bars.filter(function(b){ return b.pers >= TAU; }).sort(function(x, y){ return y.pers - x.pers; });
+  var cls = new Int8Array(ls.nb).fill(5);
+  sig.forEach(function(b, r){ cls[b.id] = r < 4 ? r : 4; });
+  return { cls: cls, sig: sig };
+}
+
+// Clase del lago al que pertenece cada valle cuando el nivel es c (un valle muerto adopta el color del mayor).
+function classAt(ls, cls, c, out){
+  for (var b = 0; b < ls.nb; b++){
+    var r = b;
+    while (ls.death[r] <= c) r = ls.parentB[r];
+    out[b] = cls[r];
+  }
+}
+
+function countsAt(ls, c){
+  var raw = 0, sig = 0;
+  for (var b = 0; b < ls.nb; b++){
+    if (ls.birth[b] <= c && c < ls.death[b]){ raw++; if (ls.bars[b].pers >= TAU) sig++; }
+  }
+  return [raw, sig];
+}
+
+function gradL(x, y){
+  var h = 0.002;
+  return [(Lfun(x + h, y) - Lfun(x - h, y)) / (2 * h), (Lfun(x, y + h) - Lfun(x, y - h)) / (2 * h)];
+}
+
+// Descenso de gradiente con momentum (dos pasos por cuadro).
+function stepBall(b){
+  var gr, s;
+  for (s = 0; s < 2; s++){
+    gr = gradL(b.x, b.y);
+    b.vx = MU * b.vx - ETA * gr[0];
+    b.vy = MU * b.vy - ETA * gr[1];
+    b.x += b.vx; b.y += b.vy;
+    if (b.x < 0.01){ b.x = 0.01; b.vx = 0; } else if (b.x > W_WORLD - 0.01){ b.x = W_WORLD - 0.01; b.vx = 0; }
+    if (b.y < 0.01){ b.y = 0.01; b.vy = 0; } else if (b.y > H_WORLD - 0.01){ b.y = H_WORLD - 0.01; b.vy = 0; }
+  }
+  b.age++;
+  if ((Math.hypot(b.vx, b.vy) < 2e-5 && b.age > 30) || b.age > 1500) b.settled = true;
+}
+
+function newBall(x, y){ return { x: x, y: y, vx: 0, vy: 0, age: 0, settled: false, basin: -1, trail: [[x, y]] }; }
+
+function basinAt(ls, x, y){
+  var i = clamp(Math.floor(x / W_WORLD * GW), 0, GW - 1), j = clamp(Math.floor(y / H_WORLD * GH), 0, GH - 1);
+  return ls.label[j * GW + i];
+}
+// ==PURE-END==
+
+if (typeof document === 'undefined') { return; }
+
+function $(id){ return document.getElementById(id); }
+
+/* enlaces a GitHub */
+document.querySelectorAll('.gh-link').forEach(function(a){ a.href = 'https://github.com/' + USUARIO_GITHUB; });
+$('ghuser').textContent = USUARIO_GITHUB;
+
+/* desplazamiento suave */
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(ev){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el){ ev.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  });
+});
+
+/* ---------- paisaje de pérdida ---------- */
+var ls = buildLandscape(), cl = classify(ls), cls = cl.cls, sig = cl.sig;
+var N = GW * GH;
+var LV_LO = ls.Lmin - 0.03, LV_HI = ls.Lmax + 0.02, LEVEL_REST = 0.59;
+var lev = LEVEL_REST;
+var GLOBAL = sig[0].id;
+var IG = new Float32Array(N); for (var q = 0; q < N; q++) IG[q] = 1 / ls.g[q];
+
+var canvas = $('cv'), ctx = canvas.getContext('2d');
+var cw = 0, ch = 0, dpr = 1;
+var slider = $('lvl'), lvlv = $('lvlv'), playBtn = $('play');
+slider.min = LV_LO.toFixed(3); slider.max = LV_HI.toFixed(3);
+
+function makeLayer(){
+  var c = document.createElement('canvas'); c.width = GW; c.height = GH;
+  var x = c.getContext('2d'), img = x.createImageData(GW, GH);
+  return { c: c, x: x, img: img, u32: new Uint32Array(img.data.buffer) };
+}
+var land = makeLayer(), water = makeLayer();
+
+var TK = {}, PAL = [], PACK = [];
+var ALPHA = [158, 158, 158, 140, 115, 76];
+function parseColor(s){
+  s = s.trim();
+  if (s.charAt(0) === '#'){
+    if (s.length === 4) s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    return [parseInt(s.substr(1, 2), 16), parseInt(s.substr(3, 2), 16), parseInt(s.substr(5, 2), 16)];
+  }
+  var m = s.match(/\d+/g); return [+m[0], +m[1], +m[2]];
+}
+
+/* terreno: sombreado por altura y curvas de nivel cada 0.05 */
+function buildLand(){
+  var lo = parseColor(TK.lo), hi = parseColor(TK.hi), ink = parseColor(TK.ink);
+  var d = land.img.data, DL = 0.05, rng = ls.Lmax - ls.Lmin;
+  for (var i = 0; i < N; i++){
+    var l = ls.L[i], t = (l - ls.Lmin) / rng, f = l / DL;
+    var di = Math.abs(f - Math.round(f)), hw = Math.min(0.5, Math.max(0.03, 0.7 * ls.g[i] / DL));
+    var la = Math.max(0, 1 - di / hw) * 0.30, o = i * 4;
+    d[o]     = (lo[0] + (hi[0] - lo[0]) * t) * (1 - la) + ink[0] * la;
+    d[o + 1] = (lo[1] + (hi[1] - lo[1]) * t) * (1 - la) + ink[1] * la;
+    d[o + 2] = (lo[2] + (hi[2] - lo[2]) * t) * (1 - la) + ink[2] * la;
+    d[o + 3] = 255;
+  }
+  land.x.putImageData(land.img, 0, 0);
+}
+
+function readTokens(){
+  var s = getComputedStyle(document.documentElement);
+  function g(n){ return s.getPropertyValue(n).trim(); }
+  TK = { ink: g('--ink'), ink2: g('--ink-2'), accent: g('--accent'), warm: g('--warm'), blue: g('--blue'), bg: g('--bg'), lo: g('--land-lo'), hi: g('--land-hi') };
+  PAL = [TK.accent, TK.warm, TK.blue, TK.ink, TK.ink2, TK.ink2];
+  PACK = PAL.map(function(c){ var p = parseColor(c); return (p[2] << 16) | (p[1] << 8) | p[0]; });
+  buildLand();
+}
+
+/* agua: un lago por componente conexa; el color lo pone el valle más profundo del lago */
+var bc = new Int8Array(ls.nb);
+function drawWater(){
+  classAt(ls, cls, lev, bc);
+  var L = ls.L, lab = ls.label, u = water.u32, i, a, k;
+  for (i = 0; i < N; i++){
+    a = (lev - L[i]) * IG[i] + 0.5;
+    if (a <= 0){ u[i] = 0; continue; }
+    if (a > 1) a = 1;
+    k = bc[lab[i]];
+    u[i] = (((a * ALPHA[k]) | 0) << 24) | PACK[k];
+  }
+  water.x.putImageData(water.img, 0, 0);
+}
+
+/* bolas */
+var balls = [];
+var START = [[0.62, 0.50], [0.92, 0.62], [1.10, 0.70], [0.50, 0.30]];
+function settleNow(b){ var n = 0; while (!b.settled && n++ < 1600){ stepBall(b); if (n % 2 === 0) pushTrail(b); } finish(b); }
+function pushTrail(b){ b.trail.push([b.x, b.y]); if (b.trail.length > 70) b.trail.shift(); }
+function finish(b){ if (b.settled && b.basin < 0) b.basin = basinAt(ls, b.x, b.y); }
+function addBall(x, y){
+  if (balls.length >= 14) balls.shift();
+  var b = newBall(clamp(x, 0.02, W_WORLD - 0.02), clamp(y, 0.02, H_WORLD - 0.02));
+  balls.push(b);
+  if (reduce) settleNow(b);
+  kick(); refresh();
+}
+
+function draw(){
+  if (!cw) return;
+  drawWater();
+  var s = cw / W_WORLD, sx = W_WORLD / GW, i, k, p;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.imageSmoothingEnabled = true;
+  try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
+  ctx.drawImage(land.c, 0, 0, cw, ch);
+  ctx.drawImage(water.c, 0, 0, cw, ch);
+
+  /* mínimos que persisten */
+  ctx.lineWidth = 1.5;
+  for (i = 0; i < sig.length; i++){
+    var cell = ls.minCell[sig[i].id], ci = cell % GW, cj = (cell - ci) / GW;
+    ctx.strokeStyle = PAL[cls[sig[i].id]];
+    ctx.beginPath(); ctx.arc((ci + 0.5) * sx * s, (cj + 0.5) * sx * s, 4.5, 0, 6.2832); ctx.stroke();
+  }
+
+  /* estelas y bolas */
+  ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+  for (i = 0; i < balls.length; i++){
+    var b = balls[i], T = b.trail;
+    ctx.strokeStyle = TK.ink;
+    for (k = 1; k < T.length; k++){
+      ctx.globalAlpha = 0.55 * k / T.length;
+      ctx.beginPath(); ctx.moveTo(T[k - 1][0] * s, T[k - 1][1] * s); ctx.lineTo(T[k][0] * s, T[k][1] * s); ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+  for (i = 0; i < balls.length; i++){
+    p = balls[i];
+    ctx.fillStyle = p.settled ? PAL[cls[p.basin]] : TK.ink;
+    ctx.strokeStyle = TK.bg; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.x * s, p.y * s, 5.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+  }
+
+  ctx.fillStyle = TK.ink; ctx.font = '500 11px "DM Mono", ui-monospace, monospace'; ctx.textAlign = 'left';
+  ctx.fillText('nivel ' + lev.toFixed(2), 10, 16);
+}
+
+/* código de barras H0 (subniveles): se construye al cambiar el ancho y solo se actualiza el marcador */
+var BG = null;
+function buildBars(){
+  var box = $('bars'), w = Math.max(220, Math.floor(box.clientWidth));
+  var list = sig.slice().sort(function(x, y){ return x.birth - y.birth; });
+  var padL = 22, padR = 14, rowH = 14, top = 4, axisH = 18;
+  var H = top + list.length * rowH + axisH;
+  function xs(v){ return padL + (v - LV_LO) / (LV_HI - LV_LO) * (w - padL - padR); }
+  var s = '<svg width="' + w + '" height="' + H + '" viewBox="0 0 ' + w + ' ' + H + '" role="img" aria-label="Código de barras de persistencia en dimensión 0: una barra por valle">';
+  [0.2, 0.4, 0.6, 0.8, 1.0].forEach(function(v){
+    if (v < LV_LO || v > LV_HI) return;
+    var x = xs(v);
+    s += '<line class="gt" x1="' + x + '" x2="' + x + '" y1="' + top + '" y2="' + (H - axisH + 2) + '"/>';
+    s += '<text class="ax" x="' + x + '" y="' + (H - 3) + '" text-anchor="middle">' + v.toFixed(1) + '</text>';
+  });
+  s += '<text class="ax" x="0" y="' + (top + 10) + '">H₀</text>';
+  list.forEach(function(o, i){
+    var y = top + i * rowH + 3, x1 = xs(o.birth), x2 = xs(Math.min(o.death, LV_HI));
+    s += '<rect class="bar c' + cls[o.id] + '" x="' + x1 + '" y="' + y + '" width="' + Math.max(2, x2 - x1) + '" height="7" rx="3.5"/>';
+    if (!isFinite(o.death)) s += '<path class="bar-open" d="M' + (x2 - 1) + ' ' + y + ' l5 3.5 l-5 3.5z"/>';
+  });
+  s += '<line class="mk" x1="0" x2="0" y1="' + (top - 2) + '" y2="' + (H - axisH + 4) + '"/>';
+  box.innerHTML = s + '</svg>';
+  BG = { xs: xs, list: list, els: box.querySelectorAll('rect.bar'), mk: box.querySelector('.mk'), state: [] };
+  updateBars();
+}
+function updateBars(){
+  if (!BG) return;
+  var x = BG.xs(lev), i;
+  BG.mk.setAttribute('x1', x); BG.mk.setAttribute('x2', x);
+  for (i = 0; i < BG.els.length; i++){
+    var on = BG.list[i].birth <= lev && lev < BG.list[i].death;
+    if (on !== BG.state[i]){ BG.state[i] = on; BG.els[i].classList.toggle('on', on); }
+  }
+}
+
+function refresh(){
+  var ct = countsAt(ls, lev), done = 0, inGlobal = 0, trapped = 0, i;
+  $('n0').textContent = ct[0];
+  $('n1').textContent = ct[1];
+  lvlv.textContent = lev.toFixed(2);
+  slider.value = lev;
+  for (i = 0; i < balls.length; i++) if (balls[i].settled){
+    done++;
+    if (balls[i].basin === GLOBAL) inGlobal++; else if (cls[balls[i].basin] === 5) trapped++;
+  }
+  $('stat').textContent = balls.length
+    ? balls.length + (balls.length === 1 ? ' bola' : ' bolas') + (done ? ' · ' + inGlobal + ' en el mínimo global' + (trapped ? ' · ' + trapped + (trapped === 1 ? ' atrapada en un bache' : ' atrapadas en baches') : '') : ' · bajando…')
+    : 'sin bolas · haz clic para soltar una';
+  draw(); updateBars();
+}
+
+function setHint(){ $('hint').textContent = 'mueve el cursor para subir el agua · clic para soltar una bola'; }
+
+/* bucle: marea automática y física de las bolas */
+var auto = false, phase = 0, last = 0, raf = 0, visible = true, PERIOD = 26;
+function anyMoving(){ for (var i = 0; i < balls.length; i++) if (!balls[i].settled) return true; return false; }
+function loop(now){
+  raf = 0;
+  if (!visible) return;
+  var dt = Math.min(64, now - last); last = now;
+  if (auto){
+    phase += dt / 1000 * (2 * Math.PI / PERIOD);
+    lev = LV_LO + (LV_HI - LV_LO) * (0.5 - 0.5 * Math.cos(phase));
+  }
+  for (var i = 0; i < balls.length; i++){
+    var b = balls[i];
+    if (!b.settled){ stepBall(b); pushTrail(b); finish(b); }
+  }
+  refresh();
+  if (auto || anyMoving()) raf = requestAnimationFrame(loop);
+}
+function kick(){
+  if (raf || !visible || !(auto || anyMoving())) return;
+  raf = requestAnimationFrame(function(t){ last = t; loop(t); });
+}
+function startAuto(){
+  phase = Math.acos(1 - 2 * clamp((lev - LV_LO) / (LV_HI - LV_LO), 0, 1));
+  auto = true; playBtn.textContent = '❚❚ pausar'; kick();
+}
+function stopAuto(){
+  auto = false; playBtn.textContent = '▶ animar';
+}
+function setLevel(v){
+  stopAuto();
+  lev = clamp(v, LV_LO, LV_HI);
+  refresh();
+}
+
+function fit(){
+  var r = canvas.getBoundingClientRect();
+  if (!r.width) return;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = r.width; ch = r.height;
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  draw();
+}
+
+/* puntero: mover (ratón) o arrastrar (táctil) fija el nivel; un toque sin movimiento suelta una bola */
+var down = null;
+canvas.addEventListener('pointerdown', function(ev){
+  down = { x: ev.clientX, y: ev.clientY, moved: false };
+  try { canvas.setPointerCapture(ev.pointerId); } catch (err) {}
+});
+canvas.addEventListener('pointermove', function(ev){
+  var r = canvas.getBoundingClientRect();
+  if (down && Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 6) down.moved = true;
+  if (ev.pointerType === 'mouse' || (down && down.moved)){
+    setLevel(LV_LO + clamp((ev.clientX - r.left) / r.width, 0, 1) * (LV_HI - LV_LO));
+  }
+});
+canvas.addEventListener('pointerup', function(ev){
+  if (down && !down.moved){
+    var r = canvas.getBoundingClientRect(), s = cw / W_WORLD;
+    addBall((ev.clientX - r.left) / s, (ev.clientY - r.top) / s);
+  }
+  down = null;
+});
+canvas.addEventListener('pointercancel', function(){ down = null; });
+
+slider.addEventListener('input', function(){ setLevel(parseFloat(slider.value)); });
+playBtn.addEventListener('click', function(){ if (auto) stopAuto(); else startAuto(); });
+$('drop').addEventListener('click', function(){
+  for (var i = 0; i < 5; i++) addBall(0.08 + Math.random() * (W_WORLD - 0.16), 0.08 + Math.random() * (H_WORLD - 0.16));
+});
+$('clear').addEventListener('click', function(){ balls = []; refresh(); });
+
+if (window.ResizeObserver){
+  new ResizeObserver(function(){ fit(); }).observe($('stage'));
+  var lastBarsW = 0;
+  new ResizeObserver(function(){
+    var w = Math.floor($('bars').clientWidth);
+    if (w !== lastBarsW){ lastBarsW = w; buildBars(); }
+  }).observe($('bars'));
+} else {
+  window.addEventListener('resize', function(){ fit(); buildBars(); });
+}
+if (window.IntersectionObserver){
+  new IntersectionObserver(function(en){
+    visible = en[0].isIntersecting;
+    if (visible) kick();
+  }).observe($('stage'));
+}
+
+var redraw = function(){ readTokens(); draw(); };
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* arranque: bolas iniciales ya en movimiento y marea en marcha */
+var noise = ls.bars.filter(function(b){ return b.pers < TAU; }).length;
+$('nz').textContent = 'Hay además ' + noise + ' barras de menos de ' + TAU.toFixed(2) + ' de persistencia: baches pequeños que cuentan como ruido.';
+readTokens(); setHint();
+START.forEach(function(p){ var b = newBall(p[0], p[1]); balls.push(b); if (reduce) settleNow(b); });
+fit(); buildBars(); refresh();
+if (reduce) stopAuto(); else startAuto();
+kick();
+
+})();
+</script>
+</body>
+</html>
